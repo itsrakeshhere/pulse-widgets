@@ -1,6 +1,7 @@
 # Build outputs
 build/
 *.apk
+!releases/*.apk
 *.aab
 *.dex
 

@@ -211,6 +211,56 @@ public class MainActivity extends Activity {
                             startActivity(i);
                         }));
                 item.addView(row);
+
+                LinearLayout quickRow = new LinearLayout(this);
+                quickRow.setOrientation(LinearLayout.HORIZONTAL);
+                LinearLayout.LayoutParams qrLp = new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                qrLp.topMargin = UiHelper.dp(this, 8);
+                quickRow.setLayoutParams(qrLp);
+
+                boolean isTransp = cfg.surfaceStyle == WidgetConfig.SURFACE_TRANSPARENT;
+                TextView tBtn = UiHelper.makeTonalButton(
+                        this,
+                        isTransp ? "✓ Transparent BG" : "Make Transparent",
+                        isTransp ? pal.primary : chipBg,
+                        isTransp ? pal.onPrimary : pal.textPrimary,
+                        v -> {
+                            cfg.surfaceStyle = isTransp
+                                    ? WidgetConfig.SURFACE_DYNAMIC
+                                    : WidgetConfig.SURFACE_TRANSPARENT;
+                            WidgetConfig.save(this, id, cfg);
+                            BaseWidgetProvider.updateOne(this, AppWidgetManager.getInstance(this), id, sz, DeviceStats.read(this));
+                            render();
+                        });
+                quickRow.addView(tBtn, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+                View qGap = new View(this);
+                quickRow.addView(qGap, new LinearLayout.LayoutParams(UiHelper.dp(this, 8), 1));
+
+                TextView rBtn = UiHelper.makeTonalButton(
+                        this,
+                        "◎ Ring Only",
+                        chipBg,
+                        pal.textPrimary,
+                        v -> {
+                            cfg.showTime = false;
+                            cfg.showDate = false;
+                            cfg.showDayOfWeek = false;
+                            cfg.showBattery = true;
+                            cfg.showBatteryPercent = true;
+                            cfg.showTempOrCharging = false;
+                            cfg.showStorage = false;
+                            cfg.showRam = false;
+                            cfg.batteryStyle = WidgetConfig.BATTERY_RING;
+                            cfg.surfaceStyle = WidgetConfig.SURFACE_TRANSPARENT;
+                            WidgetConfig.save(this, id, cfg);
+                            BaseWidgetProvider.updateOne(this, AppWidgetManager.getInstance(this), id, sz, DeviceStats.read(this));
+                            render();
+                        });
+                quickRow.addView(rBtn, new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+                item.addView(quickRow);
                 contentContainer.addView(item);
             }
         }

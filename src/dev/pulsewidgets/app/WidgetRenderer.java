@@ -72,8 +72,13 @@ public final class WidgetRenderer {
         int layoutId = chooseLayout(cfg);
         RemoteViews rv = new RemoteViews(appCtx.getPackageName(), layoutId);
 
-        // Background drawable (uses native XML colors so Material You wallpaper colors adapt live)
-        rv.setInt(R.id.widget_root, "setBackgroundResource", backgroundDrawable(cfg));
+        // Background: explicitly clear background color when transparent so launchers never show a box
+        if (cfg.surfaceStyle == WidgetConfig.SURFACE_TRANSPARENT) {
+            rv.setInt(R.id.widget_root, "setBackgroundResource", 0);
+            rv.setInt(R.id.widget_root, "setBackgroundColor", Color.TRANSPARENT);
+        } else {
+            rv.setInt(R.id.widget_root, "setBackgroundResource", backgroundDrawable(cfg));
+        }
 
         // Text colors explicitly synced for light/dark dual RemoteViews
         int primaryText = pal.textPrimary;

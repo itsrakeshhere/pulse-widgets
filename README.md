@@ -39,7 +39,9 @@ Requires the Android SDK (`build-tools;35.0.0`, `platforms;android-35`) and JDK 
 ```
 
 Output signed APK:
-`build/PulseWidgets-v1.0.0.apk`
+`build/PulseWidgets-v1.0.1.apk`
 
-## Install
-Transfer `PulseWidgets-v1.0.0.apk` to your Android device (Android 8.0 / API 26 or newer) and tap it to install (allow "Install unknown apps" if prompted).
+## Download & Install
+- **Direct APK Download (v1.0.1):** [`releases/PulseWidgets-v1.0.1.apk`](https://github.com/itsrakeshhere/pulse-widgets/raw/main/releases/PulseWidgets-v1.0.1.apk)
+- Transfer or download directly on your Android device (Android 8.0 / API 26 or newer) and tap to install (allow "Install unknown apps" if prompted).
+- **Quick tip for a floating Ring-Only widget:** Open **Pulse Widgets** → under **Active Widgets**, tap **◎ Ring Only** (or tap **Make Transparent** to keep your items with zero background).

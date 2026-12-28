@@ -149,6 +149,67 @@ public final class UiHelper {
         return scroll;
     }
 
+    /**
+     * Equal-column grid of selectable chips (2 or more per row) so every option is visible
+     * immediately without horizontal scrolling on narrow phones.
+     */
+    public static View makeChipGrid(
+            Context ctx,
+            String[] labels,
+            int columns,
+            int selectedIndex,
+            int chipBg,
+            int chipFg,
+            int selectedBg,
+            int selectedFg,
+            OnIndexSelected listener) {
+        LinearLayout container = new LinearLayout(ctx);
+        container.setOrientation(LinearLayout.VERTICAL);
+        TextView[] chips = new TextView[labels.length];
+
+        int rows = (labels.length + columns - 1) / columns;
+        for (int r = 0; r < rows; r++) {
+            LinearLayout row = new LinearLayout(ctx);
+            row.setOrientation(LinearLayout.HORIZONTAL);
+            LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            if (r < rows - 1) rlp.bottomMargin = dp(ctx, 8);
+            row.setLayoutParams(rlp);
+
+            for (int c = 0; c < columns; c++) {
+                int i = r * columns + c;
+                if (i >= labels.length) {
+                    View spacer = new View(ctx);
+                    row.addView(spacer, new LinearLayout.LayoutParams(0, 1, 1f));
+                    continue;
+                }
+                final int idx = i;
+                TextView chip = new TextView(ctx);
+                chip.setText(labels[i]);
+                chip.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
+                chip.setTypeface(Typeface.create(Typeface.DEFAULT, Typeface.BOLD));
+                chip.setGravity(Gravity.CENTER);
+                chip.setPadding(dp(ctx, 10), dp(ctx, 10), dp(ctx, 10), dp(ctx, 10));
+                styleChip(ctx, chip, i == selectedIndex, chipBg, chipFg, selectedBg, selectedFg);
+                chip.setClickable(true);
+                chip.setFocusable(true);
+                chip.setOnClickListener(v -> {
+                    for (int j = 0; j < chips.length; j++) {
+                        styleChip(ctx, chips[j], j == idx, chipBg, chipFg, selectedBg, selectedFg);
+                    }
+                    listener.onSelected(idx);
+                });
+                chips[i] = chip;
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                        0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+                if (c < columns - 1) lp.rightMargin = dp(ctx, 8);
+                row.addView(chip, lp);
+            }
+            container.addView(row);
+        }
+        return container;
+    }
+
     private static void styleChip(
             Context ctx, TextView chip, boolean selected,
             int chipBg, int chipFg, int selectedBg, int selectedFg) {

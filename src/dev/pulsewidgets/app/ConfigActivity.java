@@ -119,6 +119,50 @@ public class ConfigActivity extends Activity {
         root.addView(previewStage);
         refreshPreview();
 
+        // Quick preset bar
+        LinearLayout presetRow = new LinearLayout(this);
+        presetRow.setOrientation(LinearLayout.HORIZONTAL);
+        LinearLayout.LayoutParams prLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        prLp.leftMargin = UiHelper.dp(this, 16);
+        prLp.rightMargin = UiHelper.dp(this, 16);
+        prLp.bottomMargin = UiHelper.dp(this, 6);
+        presetRow.setLayoutParams(prLp);
+
+        TextView ringOnlyBtn = UiHelper.makeTonalButton(this, "◎ Ring Only (Transparent)",
+                pal.primaryContainer, pal.onPrimaryContainer, v -> {
+                    config.showTime = false;
+                    config.showDate = false;
+                    config.showDayOfWeek = false;
+                    config.showBattery = true;
+                    config.showBatteryPercent = true;
+                    config.showTempOrCharging = false;
+                    config.showStorage = false;
+                    config.showRam = false;
+                    config.batteryStyle = WidgetConfig.BATTERY_RING;
+                    config.surfaceStyle = WidgetConfig.SURFACE_TRANSPARENT;
+                    buildUi();
+                });
+        presetRow.addView(ringOnlyBtn, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+        View pSpacer = new View(this);
+        presetRow.addView(pSpacer, new LinearLayout.LayoutParams(UiHelper.dp(this, 8), 1));
+
+        boolean isTranspNow = config.surfaceStyle == WidgetConfig.SURFACE_TRANSPARENT;
+        TextView transpBtn = UiHelper.makeTonalButton(
+                this, isTranspNow ? "✓ No Background" : "Transparent BG",
+                isTranspNow ? selectedBg : chipBg,
+                isTranspNow ? selectedFg : pal.textPrimary,
+                v -> {
+                    config.surfaceStyle = (config.surfaceStyle == WidgetConfig.SURFACE_TRANSPARENT)
+                            ? WidgetConfig.SURFACE_DYNAMIC
+                            : WidgetConfig.SURFACE_TRANSPARENT;
+                    buildUi();
+                });
+        presetRow.addView(transpBtn, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        root.addView(presetRow);
+
         // Scrollable customization panel
         ScrollView scroll = new ScrollView(this);
         scroll.setVerticalScrollBarEnabled(false);
@@ -126,11 +170,25 @@ public class ConfigActivity extends Activity {
         content.setOrientation(LinearLayout.VERTICAL);
         content.setPadding(UiHelper.dp(this, 16), UiHelper.dp(this, 4), UiHelper.dp(this, 16), UiHelper.dp(this, 24));
 
-        // 1. Battery Style
+        // 1. Background / Surface Style (first so users immediately find Transparent!)
+        content.addView(UiHelper.makeSectionLabel(this, "Background / Surface Style", pal.primary));
+        content.addView(UiHelper.makeChipGrid(
+                this,
+                new String[]{"Dynamic", "Tonal", "Frosted Glass", "Transparent"},
+                2,
+                config.surfaceStyle,
+                chipBg, pal.textPrimary, selectedBg, selectedFg,
+                idx -> {
+                    config.surfaceStyle = idx;
+                    buildUi();
+                }));
+
+        // 2. Battery Style
         content.addView(UiHelper.makeSectionLabel(this, "Battery Indicator Style", pal.primary));
-        content.addView(UiHelper.makeChipGroup(
+        content.addView(UiHelper.makeChipGrid(
                 this,
                 new String[]{"Ring", "Pill ↔", "Pill ↕", "Bars", "Chip"},
+                3,
                 config.batteryStyle,
                 chipBg, pal.textPrimary, selectedBg, selectedFg,
                 idx -> {
@@ -139,7 +197,7 @@ public class ConfigActivity extends Activity {
                     refreshPreview();
                 }));
 
-        // 2. Visible Items
+        // 3. Visible Items
         content.addView(UiHelper.makeSectionLabel(this, "Visible Items", pal.primary));
         LinearLayout itemsCard = UiHelper.makeCard(this, cardBg, 22);
         itemsCard.addView(UiHelper.makeToggleRow(this, "Time", "Live clock (zero battery drain)",
@@ -191,22 +249,12 @@ public class ConfigActivity extends Activity {
                 }));
         content.addView(itemsCard);
 
-        // 3. Appearance (Material You Surface & Corners)
-        content.addView(UiHelper.makeSectionLabel(this, "Surface Style", pal.primary));
-        content.addView(UiHelper.makeChipGroup(
-                this,
-                new String[]{"Dynamic", "Tonal", "Frosted Glass", "Transparent"},
-                config.surfaceStyle,
-                chipBg, pal.textPrimary, selectedBg, selectedFg,
-                idx -> {
-                    config.surfaceStyle = idx;
-                    refreshPreview();
-                }));
-
+        // 4. Corner Shape & Accent
         content.addView(UiHelper.makeSectionLabel(this, "Corner Shape", pal.primary));
-        content.addView(UiHelper.makeChipGroup(
+        content.addView(UiHelper.makeChipGrid(
                 this,
                 new String[]{"Pill", "Rounded", "Soft"},
+                3,
                 config.cornerStyle,
                 chipBg, pal.textPrimary, selectedBg, selectedFg,
                 idx -> {
@@ -215,9 +263,10 @@ public class ConfigActivity extends Activity {
                 }));
 
         content.addView(UiHelper.makeSectionLabel(this, "Gauge Accent Color", pal.primary));
-        content.addView(UiHelper.makeChipGroup(
+        content.addView(UiHelper.makeChipGrid(
                 this,
                 new String[]{"Primary", "Secondary", "Tertiary", "Battery Health"},
+                2,
                 config.accentMode,
                 chipBg, pal.textPrimary, selectedBg, selectedFg,
                 idx -> {
@@ -225,11 +274,12 @@ public class ConfigActivity extends Activity {
                     refreshPreview();
                 }));
 
-        // 4. Clock options
+        // 5. Clock options
         content.addView(UiHelper.makeSectionLabel(this, "Clock Format", pal.primary));
-        content.addView(UiHelper.makeChipGroup(
+        content.addView(UiHelper.makeChipGrid(
                 this,
                 new String[]{"System", "12-Hour", "24-Hour"},
+                3,
                 config.clockFormat,
                 chipBg, pal.textPrimary, selectedBg, selectedFg,
                 idx -> {
@@ -255,11 +305,12 @@ public class ConfigActivity extends Activity {
                 }));
         content.addView(extraCard);
 
-        // 5. Tap action
+        // 6. Tap action
         content.addView(UiHelper.makeSectionLabel(this, "On Widget Tap", pal.primary));
-        content.addView(UiHelper.makeChipGroup(
+        content.addView(UiHelper.makeChipGrid(
                 this,
                 new String[]{"Edit Widget", "Refresh", "Clock / Alarms", "Battery Info"},
+                2,
                 config.tapAction,
                 chipBg, pal.textPrimary, selectedBg, selectedFg,
                 idx -> config.tapAction = idx));
