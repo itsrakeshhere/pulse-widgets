@@ -1,0 +1,16 @@
+# Build outputs
+build/
+*.apk
+*.aab
+*.dex
+
+# Local signing keystores (never commit private keys)
+*.jks
+*.keystore
+
+# IDE & OS files
+.idea/
+.gradle/
+local.properties
+.DS_Store
+Thumbs.db

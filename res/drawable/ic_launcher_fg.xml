@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer subtle gauge track -->
+    <path
+        android:pathData="M54,28 A26,26 0 1,1 53.99,28 Z"
+        android:strokeWidth="7"
+        android:strokeColor="@color/pw_track"
+        android:fillColor="#00000000" />
+    <!-- Active ring arc (~75%) -->
+    <path
+        android:pathData="M54,28 A26,26 0 1,1 28,54"
+        android:strokeWidth="7"
+        android:strokeLineCap="round"
+        android:strokeColor="@color/pw_primary"
+        android:fillColor="#00000000" />
+    <!-- Clock hands inside the ring -->
+    <path
+        android:pathData="M54,41 L54,54 L63,59"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeColor="@color/pw_on_primary_container"
+        android:fillColor="#00000000" />
+    <!-- Center pill dot -->
+    <path
+        android:pathData="M54,51 A3,3 0 1,1 53.99,51 Z"
+        android:fillColor="@color/pw_primary" />
+</vector>

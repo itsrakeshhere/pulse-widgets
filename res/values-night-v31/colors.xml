@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 12+ Material You dynamic wallpaper-derived Dark palette -->
+    <color name="pw_surface">@android:color/system_neutral1_900</color>
+    <color name="pw_surface_tonal">@android:color/system_accent1_800</color>
+    <color name="pw_surface_glass">#B8191A1D</color>
+    <color name="pw_primary">@android:color/system_accent1_200</color>
+    <color name="pw_on_primary">@android:color/system_accent1_900</color>
+    <color name="pw_primary_container">@android:color/system_accent1_700</color>
+    <color name="pw_on_primary_container">@android:color/system_accent1_100</color>
+    <color name="pw_secondary">@android:color/system_accent2_200</color>
+    <color name="pw_tertiary">@android:color/system_accent3_200</color>
+    <color name="pw_text_primary">@android:color/system_neutral1_50</color>
+    <color name="pw_text_secondary">@android:color/system_neutral2_200</color>
+    <color name="pw_track">@android:color/system_neutral1_700</color>
+    <color name="pw_outline">@android:color/system_neutral2_700</color>
+    <color name="pw_window_bg">@android:color/system_neutral1_900</color>
+    <color name="pw_card_bg">@android:color/system_neutral1_800</color>
+    <color name="pw_chip_bg">@android:color/system_neutral1_800</color>
+    <color name="pw_chip_selected_bg">@android:color/system_accent1_200</color>
+    <color name="pw_chip_selected_fg">@android:color/system_accent1_900</color>
+    <color name="pw_status_bar">@android:color/system_neutral1_900</color>
+    <color name="pw_battery_good">#81C784</color>
+    <color name="pw_battery_warn">#FFB74D</color>
+    <color name="pw_battery_low">#FF8A80</color>
+    <color name="pw_transparent">#00000000</color>
+</resources>

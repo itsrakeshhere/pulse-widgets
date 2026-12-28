@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.PulseWidgets" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/pw_window_bg</item>
+        <item name="android:colorPrimary">@color/pw_primary</item>
+        <item name="android:colorAccent">@color/pw_primary</item>
+        <item name="android:statusBarColor">@color/pw_status_bar</item>
+        <item name="android:navigationBarColor">@color/pw_status_bar</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:textColorPrimary">@color/pw_text_primary</item>
+        <item name="android:textColorSecondary">@color/pw_text_secondary</item>
+    </style>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Fallback Material You Light palette (Android 8–11) -->
+    <color name="pw_surface">#EDE7F6</color>
+    <color name="pw_surface_tonal">#EADDFF</color>
+    <color name="pw_surface_glass">#CCF5F1FA</color>
+    <color name="pw_primary">#6750A4</color>
+    <color name="pw_on_primary">#FFFFFF</color>
+    <color name="pw_primary_container">#EADDFF</color>
+    <color name="pw_on_primary_container">#21005D</color>
+    <color name="pw_secondary">#625B71</color>
+    <color name="pw_tertiary">#7D5260</color>
+    <color name="pw_text_primary">#1C1B1F</color>
+    <color name="pw_text_secondary">#49454F</color>
+    <color name="pw_track">#D0C6E2</color>
+    <color name="pw_outline">#CAC4D0</color>
+    <color name="pw_window_bg">#F7F2FA</color>
+    <color name="pw_card_bg">#FFFFFF</color>
+    <color name="pw_chip_bg">#ECE6F0</color>
+    <color name="pw_chip_selected_bg">#6750A4</color>
+    <color name="pw_chip_selected_fg">#FFFFFF</color>
+    <color name="pw_status_bar">#F7F2FA</color>
+    <color name="pw_battery_good">#2E7D32</color>
+    <color name="pw_battery_warn">#E65100</color>
+    <color name="pw_battery_low">#C62828</color>
+    <color name="pw_transparent">#00000000</color>
+</resources>

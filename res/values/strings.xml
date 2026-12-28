@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Pulse Widgets</string>
+    <string name="config_title">Customize Widget</string>
+    <string name="widget_1x1_label">Pulse Compact (1×1)</string>
+    <string name="widget_1x1_desc">Compact 1×1 Material You clock, date, and battery gauge (ring, pill, or chip).</string>
+    <string name="widget_2x1_label">Pulse Bar (2×1)</string>
+    <string name="widget_2x1_desc">Sleek 2×1 Material You bar with customizable time, date, battery, and device stats.</string>
+    <string name="widget_2x2_label">Pulse Card (2×2)</string>
+    <string name="widget_2x2_desc">Resizable 2×2 Material You dashboard card for clock, date, battery, storage, and RAM.</string>
+</resources>
