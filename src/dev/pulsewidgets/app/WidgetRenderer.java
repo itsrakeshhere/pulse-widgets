@@ -81,9 +81,10 @@ public final class WidgetRenderer {
         }
 
         // Text colors explicitly synced for light/dark dual RemoteViews
+        ThemePalette.ResolvedAccents acc = pal.resolveAccents(appCtx, cfg.colorSource);
         int primaryText = pal.textPrimary;
         int secondaryText = pal.textSecondary;
-        int accent = pal.accentColor(cfg, stats.batteryPercent, stats.isCharging);
+        int accent = pal.accentColor(appCtx, cfg, stats.batteryPercent, stats.isCharging);
         int track = pal.trackColor(cfg);
         int onAccent = pal.contrastTextOn(accent);
 
@@ -122,7 +123,7 @@ public final class WidgetRenderer {
         } else if (layoutId == R.layout.widget_2x1_stack) {
             bind2x1Stack(rv, cfg, stats, pal, accent, track, onAccent, primaryText, secondaryText, scale);
         } else {
-            bind2x2Card(rv, cfg, stats, pal, accent, track, onAccent, primaryText, secondaryText, scale);
+            bind2x2Card(rv, cfg, stats, pal, accent, acc.secondary, acc.tertiary, track, onAccent, primaryText, secondaryText, scale);
         }
 
         // Attach click PendingIntent
@@ -335,7 +336,7 @@ public final class WidgetRenderer {
 
     private static void bind2x2Card(
             RemoteViews rv, WidgetConfig cfg, DeviceStats stats, ThemePalette pal,
-            int accent, int track, int onAccent, int primaryText, int secondaryText, float scale) {
+            int accent, int secColor, int tertColor, int track, int onAccent, int primaryText, int secondaryText, float scale) {
         rv.setViewVisibility(R.id.battery_gauge_right, View.GONE);
         rv.setViewVisibility(R.id.battery_gauge_wide, View.GONE);
         rv.setViewVisibility(R.id.battery_chip, View.GONE);
@@ -398,7 +399,7 @@ public final class WidgetRenderer {
             rv.setTextColor(R.id.storage_label, primaryText);
             Bitmap sbmp = GaugeRenderer.renderMiniBar(
                     Math.round(170 * scale), Math.round(9 * scale),
-                    stats.storageUsedPercent, pal.secondary, track);
+                    stats.storageUsedPercent, secColor, track);
             setScaledBitmap(rv, R.id.storage_bar, sbmp, scale);
         } else {
             rv.setViewVisibility(R.id.storage_row, View.GONE);
@@ -410,7 +411,7 @@ public final class WidgetRenderer {
             rv.setTextColor(R.id.ram_label, primaryText);
             Bitmap rbmp = GaugeRenderer.renderMiniBar(
                     Math.round(170 * scale), Math.round(9 * scale),
-                    stats.ramUsedPercent, pal.tertiary, track);
+                    stats.ramUsedPercent, tertColor, track);
             setScaledBitmap(rv, R.id.ram_bar, rbmp, scale);
         } else {
             rv.setViewVisibility(R.id.ram_row, View.GONE);
@@ -459,7 +460,8 @@ public final class WidgetRenderer {
         int pad = Math.round((cfg.sizeClass == WidgetConfig.SIZE_1X1 ? 8 : 14) * d);
         root.setPadding(pad, Math.round(10 * d), pad, Math.round(10 * d));
 
-        int accent = pal.accentColor(cfg, stats.batteryPercent, stats.isCharging);
+        ThemePalette.ResolvedAccents acc = pal.resolveAccents(ctx, cfg.colorSource);
+        int accent = pal.accentColor(ctx, cfg, stats.batteryPercent, stats.isCharging);
         int track = pal.trackColor(cfg);
         int onAccent = pal.contrastTextOn(accent);
 
@@ -660,10 +662,10 @@ public final class WidgetRenderer {
                 col.addView(iv, lp);
             }
             if (cfg.showStorage) {
-                col.addView(makeMiniStatRow(themed, "STORAGE", stats.storageUsedPercent, pal.secondary, track, pal.textPrimary, pal.textSecondary, d));
+                col.addView(makeMiniStatRow(themed, "STORAGE", stats.storageUsedPercent, acc.secondary, track, pal.textPrimary, pal.textSecondary, d));
             }
             if (cfg.showRam) {
-                col.addView(makeMiniStatRow(themed, "MEMORY", stats.ramUsedPercent, pal.tertiary, track, pal.textPrimary, pal.textSecondary, d));
+                col.addView(makeMiniStatRow(themed, "MEMORY", stats.ramUsedPercent, acc.tertiary, track, pal.textPrimary, pal.textSecondary, d));
             }
             root.addView(col, new FrameLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));

@@ -42,6 +42,10 @@ public final class WidgetConfig {
     public static final int TAP_CLOCK = 2;
     public static final int TAP_BATTERY = 3;
 
+    public static final int COLOR_SRC_SYSTEM = 0;
+    public static final int COLOR_SRC_HOME_WALLPAPER = 1;
+    public static final int COLOR_SRC_LOCK_WALLPAPER = 2;
+
     private static final String PREFS_NAME = "pulse_widget_configs";
 
     public int sizeClass;
@@ -57,6 +61,7 @@ public final class WidgetConfig {
     public int surfaceStyle;
     public int cornerStyle;
     public int accentMode;
+    public int colorSource;
     public boolean lowBatteryWarning;
     public int clockFormat;
     public boolean showAmPm;
@@ -73,6 +78,7 @@ public final class WidgetConfig {
         c.surfaceStyle = SURFACE_DYNAMIC;
         c.cornerStyle = sizeClass == SIZE_2X1 ? CORNER_ROUNDED : CORNER_ROUNDED;
         c.accentMode = ACCENT_PRIMARY;
+        c.colorSource = COLOR_SRC_HOME_WALLPAPER;
         c.lowBatteryWarning = true;
         c.tapAction = TAP_SETTINGS;
 
@@ -125,6 +131,7 @@ public final class WidgetConfig {
         c.surfaceStyle = surfaceStyle;
         c.cornerStyle = cornerStyle;
         c.accentMode = accentMode;
+        c.colorSource = colorSource;
         c.lowBatteryWarning = lowBatteryWarning;
         c.clockFormat = clockFormat;
         c.showAmPm = showAmPm;
@@ -154,6 +161,7 @@ public final class WidgetConfig {
         c.surfaceStyle = prefs.getInt(p + "surfaceStyle", d.surfaceStyle);
         c.cornerStyle = prefs.getInt(p + "cornerStyle", d.cornerStyle);
         c.accentMode = prefs.getInt(p + "accentMode", d.accentMode);
+        c.colorSource = prefs.getInt(p + "colorSource", d.colorSource);
         c.lowBatteryWarning = prefs.getBoolean(p + "lowBatteryWarning", d.lowBatteryWarning);
         c.clockFormat = prefs.getInt(p + "clockFormat", d.clockFormat);
         c.showAmPm = prefs.getBoolean(p + "showAmPm", d.showAmPm);
@@ -179,6 +187,7 @@ public final class WidgetConfig {
                 .putInt(p + "surfaceStyle", c.surfaceStyle)
                 .putInt(p + "cornerStyle", c.cornerStyle)
                 .putInt(p + "accentMode", c.accentMode)
+                .putInt(p + "colorSource", c.colorSource)
                 .putBoolean(p + "lowBatteryWarning", c.lowBatteryWarning)
                 .putInt(p + "clockFormat", c.clockFormat)
                 .putBoolean(p + "showAmPm", c.showAmPm)
@@ -194,8 +203,8 @@ public final class WidgetConfig {
                 "exists", "sizeClass", "showTime", "showDate", "showDayOfWeek",
                 "showBattery", "showBatteryPercent", "showTempOrCharging",
                 "showStorage", "showRam", "batteryStyle", "surfaceStyle",
-                "cornerStyle", "accentMode", "lowBatteryWarning", "clockFormat",
-                "showAmPm", "tapAction"
+                "cornerStyle", "accentMode", "colorSource", "lowBatteryWarning",
+                "clockFormat", "showAmPm", "tapAction"
         };
         for (String f : fields) {
             ed.remove(p + f);

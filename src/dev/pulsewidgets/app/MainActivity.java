@@ -81,6 +81,9 @@ public class MainActivity extends Activity {
         contentContainer.addView(badges);
 
         // Live Device Stats card
+        ThemePalette.ResolvedAccents homeAcc = pal.resolveAccents(this, WidgetConfig.COLOR_SRC_HOME_WALLPAPER);
+        int liveAccent = homeAcc.primary;
+
         contentContainer.addView(UiHelper.makeSectionLabel(this, "Live Device Stats", pal.primary));
         LinearLayout statsCard = UiHelper.makeCard(this, cardBg, 24);
         LinearLayout statsRow = new LinearLayout(this);
@@ -91,7 +94,7 @@ public class MainActivity extends Activity {
         int ringPx = UiHelper.dp(this, 68);
         ring.setImageBitmap(GaugeRenderer.renderRing(
                 Math.round(68 * 3f), stats.batteryPercent, stats.isCharging, true,
-                pal.primary, pal.track, pal.textPrimary, 0.13f));
+                liveAccent, pal.track, pal.textPrimary, 0.13f));
         statsRow.addView(ring, new LinearLayout.LayoutParams(ringPx, ringPx));
 
         LinearLayout infoCol = new LinearLayout(this);
@@ -133,14 +136,15 @@ public class MainActivity extends Activity {
         styleRow.setOrientation(LinearLayout.HORIZONTAL);
         styleRow.setGravity(Gravity.CENTER_VERTICAL);
 
+        int onLive = pal.contrastTextOn(liveAccent);
         styleRow.addView(makeStyleTile("Ring", GaugeRenderer.renderRing(
-                144, stats.batteryPercent, stats.isCharging, true, pal.primary, pal.track, pal.textPrimary, 0.13f), 48, 48));
+                144, stats.batteryPercent, stats.isCharging, true, liveAccent, pal.track, pal.textPrimary, 0.13f), 48, 48));
         styleRow.addView(makeStyleTile("Pill ↕", GaugeRenderer.renderVerticalPill(
-                84, 150, stats.batteryPercent, stats.isCharging, true, pal.primary, pal.track, pal.onPrimary, pal.textPrimary), 28, 50));
+                84, 150, stats.batteryPercent, stats.isCharging, true, liveAccent, pal.track, onLive, pal.textPrimary), 28, 50));
         styleRow.addView(makeStyleTile("Pill ↔", GaugeRenderer.renderHorizontalPill(
-                210, 60, stats.batteryPercent, stats.isCharging, true, pal.primary, pal.track, pal.onPrimary, pal.textPrimary), 70, 20));
+                210, 60, stats.batteryPercent, stats.isCharging, true, liveAccent, pal.track, onLive, pal.textPrimary), 70, 20));
         styleRow.addView(makeStyleTile("Bars", GaugeRenderer.renderSegmentedBar(
-                210, 54, stats.batteryPercent, stats.isCharging, true, pal.primary, pal.track, pal.textPrimary), 70, 18));
+                210, 54, stats.batteryPercent, stats.isCharging, true, liveAccent, pal.track, pal.textPrimary), 70, 18));
 
         styleCard.addView(styleRow);
         contentContainer.addView(styleCard);

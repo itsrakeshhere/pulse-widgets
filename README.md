@@ -39,9 +39,10 @@ Requires the Android SDK (`build-tools;35.0.0`, `platforms;android-35`) and JDK 
 ```
 
 Output signed APK:
-`build/PulseWidgets-v1.0.1.apk`
+`build/PulseWidgets-v1.0.2.apk`
 
 ## Download & Install
-- **Direct APK Download (v1.0.1):** [`releases/PulseWidgets-v1.0.1.apk`](https://github.com/itsrakeshhere/pulse-widgets/raw/main/releases/PulseWidgets-v1.0.1.apk)
-- Transfer or download directly on your Android device (Android 8.0 / API 26 or newer) and tap to install (allow "Install unknown apps" if prompted).
+- **Direct APK Download (v1.0.2):** [`releases/PulseWidgets-v1.0.2.apk`](https://github.com/itsrakeshhere/pulse-widgets/raw/main/releases/PulseWidgets-v1.0.2.apk)
+- Transfer or download directly on your Android device (Android 8.0 / API 26 or newer) and tap to install (allow "Install unknown apps" if prompted). Upgrades cleanly over `v1.0.0`/`v1.0.1`.
+- **Direct Wallpaper Colors (v1.0.2):** Open **Customize** → **Wallpaper Color Source** → pick **Home Wallpaper**, **Lock Wallpaper**, or **System Palette**. Live color swatches + hex codes show the exact extracted `Primary`, `Secondary`, and `Tertiary` colors (zero extra permissions; works even when Samsung One UI Color Palette is off or when home & lock wallpapers differ).
 - **Quick tip for a floating Ring-Only widget:** Open **Pulse Widgets** → under **Active Widgets**, tap **◎ Ring Only** (or tap **Make Transparent** to keep your items with zero background).
